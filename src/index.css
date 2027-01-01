@@ -1,0 +1,62 @@
+@import 'tailwindcss';
+@import '@fontsource/hahmlet/800.css';
+@import '@fontsource/ibm-plex-sans-kr/400.css';
+@import '@fontsource/ibm-plex-sans-kr/600.css';
+@import '@fontsource/ibm-plex-sans-kr/700.css';
+@plugin '@iconify/tailwind4';
+
+/* 색과 글꼴은 여기서만 바꾼다. bg-cream, text-leaf, bg-coral, font-title처럼 쓴다. */
+@theme {
+  --color-cream: #f5e6b8;
+  --color-leaf: #1f4d3a;
+  --color-coral: #ff7f50;
+  --font-sans: 'IBM Plex Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  --font-title: 'Hahmlet', 'Batang', serif;
+  --animate-slide: slide 1.8s ease-in-out infinite alternate;
+
+  @keyframes slide {
+    from { left: 0; }
+    to { left: 62%; }
+  }
+}
+
+@layer base {
+  :root {
+    /* 화면 양옆 여백. 휴대폰 24px, 태블릿은 가운데 480px, 컴퓨터 1440px에서 96px */
+    --gutter: max(24px, calc(50vw - 240px));
+  }
+  @media (width >= 64rem) {
+    :root { --gutter: max(4vw, calc(50vw - 624px)); }
+  }
+  html {
+    background: var(--color-cream);
+    color: var(--color-leaf);
+    font-size: 16px;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    font-size: 17px;
+    line-height: 1.55;
+    letter-spacing: -0.005em;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  button, label { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  :focus-visible {
+    outline: 3px solid var(--color-coral);
+    outline-offset: 3px;
+  }
+}
+
+@utility title {
+  font-family: var(--font-title);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+/* 움직임을 줄여 달라고 한 기기에서는 진행 줄을 멈추고 지난 초만 센다. */
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}

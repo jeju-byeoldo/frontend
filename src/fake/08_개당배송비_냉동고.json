@@ -1,0 +1,45 @@
+{
+  "ok": true,
+  "result": {
+    "readable": true,
+    "item_price": null,
+    "jeju_extra": {
+      "status": "amount",
+      "amount": 220000,
+      "rate_text": null,
+      "unit": "안 적힘",
+      "calculated": false,
+      "formula": null,
+      "quote": "제주 220,000원 추가",
+      "image_no": 1,
+      "confidence": "high",
+      "reason": null
+    },
+    "base_fee": {
+      "status": "amount",
+      "amount": 132000,
+      "free_over": null,
+      "unit": "개당",
+      "quote": "배송비 개당 132,000원",
+      "image_no": 1,
+      "confidence": "high",
+      "reason": null
+    },
+    "pay_method": {
+      "status": "not_written",
+      "detail": null,
+      "quote": null,
+      "image_no": null,
+      "confidence": "high",
+      "reason": null
+    },
+    "install_fee": {
+      "amount": null,
+      "quote": null,
+      "image_no": null
+    },
+    "notes": [],
+    "need_more": []
+  },
+  "checks": []
+}

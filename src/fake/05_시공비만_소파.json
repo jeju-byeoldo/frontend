@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "result": {
+    "readable": true,
+    "item_price": null,
+    "jeju_extra": {
+      "status": "not_written",
+      "amount": null,
+      "rate_text": null,
+      "unit": "안 적힘",
+      "calculated": false,
+      "formula": null,
+      "quote": null,
+      "image_no": null,
+      "confidence": "high",
+      "reason": null
+    },
+    "base_fee": {
+      "status": "not_written",
+      "amount": null,
+      "free_over": null,
+      "unit": "안 적힘",
+      "quote": null,
+      "image_no": null,
+      "confidence": "high",
+      "reason": null
+    },
+    "pay_method": {
+      "status": "not_written",
+      "detail": null,
+      "quote": null,
+      "image_no": null,
+      "confidence": "high",
+      "reason": null
+    },
+    "install_fee": {
+      "amount": 65000,
+      "quote": "제주 시공비 65,000원",
+      "image_no": 1
+    },
+    "notes": [],
+    "need_more": [
+      "배송 안내에서 제주 추가 배송비가 적힌 부분"
+    ]
+  },
+  "checks": []
+}

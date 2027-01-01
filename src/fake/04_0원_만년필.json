@@ -1,0 +1,45 @@
+{
+  "ok": true,
+  "result": {
+    "readable": true,
+    "item_price": null,
+    "jeju_extra": {
+      "status": "zero",
+      "amount": 0,
+      "rate_text": null,
+      "unit": "안 적힘",
+      "calculated": false,
+      "formula": null,
+      "quote": "제주 추가 배송비 없음",
+      "image_no": 1,
+      "confidence": "high",
+      "reason": null
+    },
+    "base_fee": {
+      "status": "free",
+      "amount": 0,
+      "free_over": null,
+      "unit": "안 적힘",
+      "quote": "무료배송",
+      "image_no": 1,
+      "confidence": "high",
+      "reason": null
+    },
+    "pay_method": {
+      "status": "not_written",
+      "detail": null,
+      "quote": null,
+      "image_no": null,
+      "confidence": "high",
+      "reason": null
+    },
+    "install_fee": {
+      "amount": null,
+      "quote": null,
+      "image_no": null
+    },
+    "notes": [],
+    "need_more": []
+  },
+  "checks": []
+}

@@ -1,0 +1,5 @@
+{
+  "ok": false,
+  "code": "BAD_REQUEST",
+  "message": "물건 이름과 사진 1~3장(JPG, PNG, WebP)을 확인해 주세요."
+}

@@ -1,0 +1,50 @@
+{
+  "ok": true,
+  "result": {
+    "readable": true,
+    "item_price": null,
+    "jeju_extra": {
+      "status": "amount",
+      "amount": 5000,
+      "rate_text": null,
+      "unit": "안 적힘",
+      "calculated": false,
+      "formula": null,
+      "quote": null,
+      "image_no": null,
+      "confidence": "low",
+      "reason": "글자가 작아 금액 옆 지역 이름을 읽기 어렵습니다."
+    },
+    "base_fee": {
+      "status": "amount",
+      "amount": 3000,
+      "free_over": null,
+      "unit": "안 적힘",
+      "quote": "배송비 3,000원",
+      "image_no": 1,
+      "confidence": "high",
+      "reason": null
+    },
+    "pay_method": {
+      "status": "not_written",
+      "detail": null,
+      "quote": null,
+      "image_no": null,
+      "confidence": "high",
+      "reason": null
+    },
+    "install_fee": {
+      "amount": null,
+      "quote": null,
+      "image_no": null
+    },
+    "notes": [],
+    "need_more": []
+  },
+  "checks": [
+    {
+      "field": "jeju_extra",
+      "code": "NO_QUOTE"
+    }
+  ]
+}
