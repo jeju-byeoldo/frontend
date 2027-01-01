@@ -1,0 +1,45 @@
+{
+  "ok": true,
+  "result": {
+    "readable": true,
+    "item_price": 110000,
+    "jeju_extra": {
+      "status": "amount",
+      "amount": 20000,
+      "rate_text": null,
+      "unit": "주문당",
+      "calculated": false,
+      "formula": null,
+      "quote": "배송 안내 : 제주 추가 배송비 - 20,000원",
+      "image_no": 2,
+      "confidence": "high",
+      "reason": null
+    },
+    "base_fee": {
+      "status": "amount",
+      "amount": 6000,
+      "free_over": 100000,
+      "unit": "주문당",
+      "quote": "6,000원 (100,000원 이상 구매 시 무료)",
+      "image_no": 1,
+      "confidence": "high",
+      "reason": null
+    },
+    "pay_method": {
+      "status": "not_written",
+      "detail": null,
+      "quote": null,
+      "image_no": null,
+      "confidence": "high",
+      "reason": null
+    },
+    "install_fee": {
+      "amount": null,
+      "quote": null,
+      "image_no": null
+    },
+    "notes": [],
+    "need_more": []
+  },
+  "checks": []
+}

@@ -1,0 +1,45 @@
+{
+  "ok": true,
+  "result": {
+    "readable": true,
+    "item_price": null,
+    "jeju_extra": {
+      "status": "amount",
+      "amount": 6000,
+      "rate_text": null,
+      "unit": "안 적힘",
+      "calculated": true,
+      "formula": "20kg ÷ 20kg × 6,000원 = 6,000원",
+      "quote": "제주 20kg당 6,000원",
+      "image_no": 1,
+      "confidence": "high",
+      "reason": null
+    },
+    "base_fee": {
+      "status": "free",
+      "amount": 0,
+      "free_over": null,
+      "unit": "안 적힘",
+      "quote": "무료배송",
+      "image_no": 1,
+      "confidence": "high",
+      "reason": null
+    },
+    "pay_method": {
+      "status": "separate",
+      "detail": null,
+      "quote": "제주 추가 배송비는 따로 결제해 주세요",
+      "image_no": 1,
+      "confidence": "high",
+      "reason": null
+    },
+    "install_fee": {
+      "amount": null,
+      "quote": null,
+      "image_no": null
+    },
+    "notes": [],
+    "need_more": []
+  },
+  "checks": []
+}

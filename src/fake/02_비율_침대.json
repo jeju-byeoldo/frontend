@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "result": {
+    "readable": true,
+    "item_price": 1069000,
+    "jeju_extra": {
+      "status": "rate",
+      "amount": null,
+      "rate_text": "소비자가의 약 4%",
+      "unit": "안 적힘",
+      "calculated": false,
+      "formula": null,
+      "quote": "제주 지역은 소비자가의 약 4% 추가",
+      "image_no": 2,
+      "confidence": "high",
+      "reason": null
+    },
+    "base_fee": {
+      "status": "free",
+      "amount": 0,
+      "free_over": null,
+      "unit": "안 적힘",
+      "quote": "무료배송",
+      "image_no": 1,
+      "confidence": "high",
+      "reason": null
+    },
+    "pay_method": {
+      "status": "separate",
+      "detail": "2일 안에 결제하지 않으면 주문 취소",
+      "quote": "추가 배송비를 2일 안에 결제하지 않으면 주문이 취소됩니다",
+      "image_no": 2,
+      "confidence": "high",
+      "reason": null
+    },
+    "install_fee": {
+      "amount": null,
+      "quote": null,
+      "image_no": null
+    },
+    "notes": [
+      "가격 아래에는 '추가 배송비 없음'이라고 적혀 있어 배송 정보와 서로 다릅니다."
+    ],
+    "need_more": []
+  },
+  "checks": []
+}
