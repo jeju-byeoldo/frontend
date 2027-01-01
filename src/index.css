@@ -47,6 +47,8 @@
     outline: 3px solid var(--color-coral);
     outline-offset: 3px;
   }
+  /* 제목은 누르는 곳이 아니라서 테두리를 그리지 않는다. */
+  h1:focus-visible { outline: none; }
 }
 
 @utility title {

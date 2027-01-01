@@ -66,10 +66,12 @@ export default function App() {
       ? 'home'
       : screen
 
-  const first = useRef(true)
+  // 화면이 바뀔 때만 제목으로 초점을 옮긴다. 화면을 읽어 주는 기능이 새 제목부터 읽는다.
+  const last = useRef(shown)
   useEffect(() => {
     document.title = TITLES[shown] ? `${TITLES[shown]} - ${SERVICE_NAME}` : SERVICE_NAME
-    if (first.current) { first.current = false; return }
+    if (last.current === shown) return
+    last.current = shown
     scrollTo(0, 0)
     document.querySelector<HTMLElement>('h1')?.focus({ preventScroll: true })
   }, [shown])
