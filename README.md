@@ -22,6 +22,8 @@ npm run build    배포할 파일을 dist에 만든다
 |---|---|
 | 색, 글꼴 | `src/index.css` |
 | 지원금 금액, 결과 화면 이름, 사진 제한 | `src/config.ts` |
+| 글자 크기, 색 | `src/index.css` 위쪽 |
+| 로고 | `src/assets/`의 파일, 고르는 곳은 `src/components/Header.tsx` |
 | 화면의 글과 모양 | `src/screens/` (첫 화면 Home, 예시 Examples, 올리기 Upload, 읽는 중 Reading, 확인 Confirm, 고치기 Edit, 결과 Result, 금액 없음 Missing, 실패 Failure) |
 | 단추, 줄, 사진 모양 | `src/components/` |
 | 예시 3개의 화면과 답 | `src/examples/` |

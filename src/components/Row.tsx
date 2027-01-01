@@ -12,11 +12,11 @@ interface Props {
 export default function Row({ label, value, children, className = '' }: Props) {
   return (
     <div className={`border-t border-leaf py-3 ${className}`}>
-      <div className="flex items-center justify-between gap-4 text-[17px] lg:text-[18px]">
+      <div className="flex items-center justify-between gap-4 text-body">
         <span className="shrink-0">{label}</span>
         <span className="text-right font-semibold">{value}</span>
       </div>
-      {children && <div className="text-[15px]">{children}</div>}
+      {children && <div className="text-note">{children}</div>}
     </div>
   )
 }

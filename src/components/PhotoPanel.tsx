@@ -18,7 +18,7 @@ export default function PhotoPanel({ photos, no }: { photos: Photo[]; no: number
       >
         <PhotoLarge photo={photo} no={no} />
       </button>
-      <p className="mt-3">올린 사진 {no}번</p>
+      <p className="mt-3 text-note">올린 사진 {no}번</p>
       {open && <PhotoViewer photos={photos} start={no - 1} onClose={() => setOpen(false)} />}
     </div>
   )

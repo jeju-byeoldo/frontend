@@ -58,8 +58,8 @@ export default function Upload({ onHome, itemName, onItemName, photos, onAdd, on
         onSubmit={(e) => { e.preventDefault(); if (ready) onSubmit() }}
       >
         <div>
-          <h1 tabIndex={-1} className="title text-[34px] leading-[1.25] lg:text-[60px]">가게 화면을<br />올려 주세요</h1>
-          <label htmlFor="item-name" className="mt-3 block text-[16px] font-semibold lg:mt-6">살 물건 이름</label>
+          <h1 tabIndex={-1} className="title text-title-2">가게 화면을<br />올려 주세요</h1>
+          <label htmlFor="item-name" className="mt-3 block text-label font-semibold lg:mt-6">살 물건 이름</label>
           <input
             id="item-name"
             value={itemName}
@@ -69,13 +69,13 @@ export default function Upload({ onHome, itemName, onItemName, photos, onAdd, on
             autoComplete="off"
             placeholder="예: 원형 의자"
             aria-describedby="item-name-help"
-            className="mt-[6px] h-[59px] w-full rounded-[4px] border-[1.5px] border-leaf bg-white px-4 text-[18px] font-semibold placeholder:font-normal placeholder:text-leaf/70"
+            className="mt-[6px] h-[59px] w-full rounded-[4px] border-[1.5px] border-leaf bg-white px-4 text-body font-semibold placeholder:font-normal placeholder:text-leaf/70"
           />
-          <p id="item-name-help" className="mt-3 text-[15px]">색이나 크기마다 배송비가 다르면 함께 적어 주세요.</p>
+          <p id="item-name-help" className="mt-3 text-note">색이나 크기마다 배송비가 다르면 함께 적어 주세요.</p>
         </div>
 
         <div className="mt-3 flex flex-1 flex-col lg:mt-0">
-          <h2 className="text-[16px] font-semibold">가게 화면 (1~3장)</h2>
+          <h2 className="text-label font-semibold">가게 화면 (1~3장)</h2>
           <input ref={fileInput} type="file" accept={PHOTO_TYPES.join(',')} multiple hidden onChange={addFiles} />
           <ul className="mt-3 grid grid-cols-3 gap-[9px] lg:gap-4">
             {photos.map((photo, i) => (
@@ -87,7 +87,7 @@ export default function Upload({ onHome, itemName, onItemName, photos, onAdd, on
                   type="button"
                   onClick={() => { setProblem(null); onRemove(photo) }}
                   aria-label={`${i + 1}번 사진 빼기`}
-                  className="px-4 py-[6px] text-[15px] font-semibold underline underline-offset-4"
+                  className="px-4 py-[6px] text-label font-semibold underline underline-offset-4"
                 >
                   빼기
                 </button>
@@ -99,7 +99,7 @@ export default function Upload({ onHome, itemName, onItemName, photos, onAdd, on
                   type="button"
                   disabled={working}
                   onClick={() => fileInput.current?.click()}
-                  className="h-[136px] w-full rounded-[2px] border-[1.5px] border-dashed border-leaf text-[16px] font-semibold hover:bg-leaf/10 lg:h-[240px]"
+                  className="h-[136px] w-full rounded-[2px] border-[1.5px] border-dashed border-leaf text-label font-semibold hover:bg-leaf/10 lg:h-[240px]"
                 >
                   {working ? '여는 중' : '사진 더하기'}
                 </button>
@@ -107,16 +107,16 @@ export default function Upload({ onHome, itemName, onItemName, photos, onAdd, on
             )}
           </ul>
 
-          <div aria-live="polite" className="mt-2 space-y-1 text-[16px]">
+          <div aria-live="polite" className="mt-2 space-y-1 text-label">
             {problem && <p className="font-bold">{problem}</p>}
             {hasLong && <p className="font-semibold">긴 화면은 글자가 작아져요. 배송 안내 부분만 잘라서 올려 주세요.</p>}
             {photos.length === MAX_PHOTOS && <p>3장을 다 올렸어요. 더 올리려면 하나를 빼 주세요.</p>}
           </div>
-          <p className="mt-2 text-[16px]">가격과 배송 안내가 함께 보이면 좋아요.</p>
+          <p className="mt-2 text-note">가격과 배송 안내가 함께 보이면 좋아요.</p>
 
           <div className="mt-auto pt-6">
-            <p className="text-[16px] font-bold">이름, 주소, 전화번호는 가리고 올려 주세요.</p>
-            <p className="mt-2 text-[14px] lg:text-[15px]">
+            <p className="font-bold">이름, 주소, 전화번호는 가리고 올려 주세요.</p>
+            <p className="mt-2 text-note">
               올린 화면은 금액을 읽는 데만 쓰고 우리 서버에 저장하지 않습니다. 읽는 일은 Anthropic의 Claude가 하며,
               보낸 내용은 Anthropic이 보통 30일 안에 지웁니다.
             </p>
