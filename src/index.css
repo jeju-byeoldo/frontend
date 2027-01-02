@@ -84,6 +84,8 @@
   }
   /* 제목은 누르는 곳이 아니라서 테두리를 그리지 않는다. */
   h1:focus-visible { outline: none; }
+  /* 글자를 쓰는 칸은 주황 테두리가 오류처럼 보여서, 쓰는 동안 초록 테두리만 굵게 한다. */
+  input:not([type="radio"], [type="checkbox"]):focus-visible { outline: 2px solid var(--color-leaf); outline-offset: 0; }
 }
 
 @utility title {

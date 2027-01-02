@@ -92,7 +92,7 @@ export default function Edit({ onHome, onClose, photos, start, startWithAmount, 
 
 function Box({ children }: { children: ReactNode }) {
   return (
-    <div className="flex h-[58px] items-center gap-2 rounded-[4px] border-[1.5px] border-leaf bg-white px-4 text-body focus-within:outline-3 focus-within:outline-offset-3 focus-within:outline-coral">
+    <div className="flex h-[58px] items-center gap-2 rounded-[4px] border-[1.5px] border-leaf bg-white px-4 text-body focus-within:outline-2 focus-within:outline-leaf">
       {children}
     </div>
   )
