@@ -3,7 +3,7 @@ import Button from '../components/Button'
 import Header, { CloseButton } from '../components/Header'
 import { PhotoThumb } from '../components/PhotoView'
 import PhotoViewer from '../components/PhotoViewer'
-import { MAX_NAME_LENGTH, MAX_PHOTOS, PHOTO_TYPES } from '../config'
+import { MAX_NAME_LENGTH, MAX_PHOTOS, PHOTO_TYPES, PRIVACY_NOTE } from '../config'
 import { PhotoError, preparePhoto } from '../lib/photo'
 import type { Photo } from '../types'
 
@@ -116,10 +116,7 @@ export default function Upload({ onHome, itemName, onItemName, photos, onAdd, on
 
           <div className="mt-auto pt-6">
             <p className="font-bold">이름, 주소, 전화번호는 가리고 올려 주세요.</p>
-            <p className="mt-2 text-note">
-              올린 화면은 금액을 읽는 데만 쓰고 우리 서버에 저장하지 않습니다. 읽는 일은 Anthropic의 Claude가 하며,
-              보낸 내용은 Anthropic이 보통 30일 안에 지웁니다.
-            </p>
+            <p className="mt-2 text-note">{PRIVACY_NOTE}</p>
             <Button type="submit" disabled={!ready} className="mt-[10px] lg:mt-5">제주 추가금 찾기</Button>
           </div>
         </div>
