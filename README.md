@@ -32,14 +32,21 @@ npm run build    배포할 파일을 dist에 만든다
 
 ## 백엔드와 연결
 
-지금은 백엔드가 없어 사진을 올려도 `src/fake`의 가짜 답이 나온다. 위쪽에 "개발용 가짜 답"이라고 보인다.
+`.env.development.local` 파일을 만들고 아래 두 줄을 적은 뒤 `npm run dev`를 켠다. 이 파일은 깃에 올라가지 않는다. 주소는 팀에 물어본다.
 
-- 다른 답 보기: 주소 뒤에 번호를 적는다. 예: `http://localhost:5173/?fake=02`, 실패는 `?fake=실패3`
-- 진짜 백엔드 쓰기: `.env.development`의 `VITE_FAKE_API`를 `false`로 바꾸고 `npm run dev`를 다시 켠다. `/api` 요청이 `http://localhost:8080`으로 간다.
-- 배포용 빌드에는 가짜 답이 들어가지 않는다. 백엔드 주소가 다르면 빌드할 때 `VITE_API_BASE`에 적는다.
+```
+VITE_FAKE_API=false
+BACKEND_URL=https://백엔드-주소
+```
+
+- **연습용 답:** 백엔드가 예시 모드(`X-Read-Mode: mock`)면 사진을 읽지 않고 준비한 답을 준다. 그때는 화면 위에 "연습용 답이에요"라고 보인다.
+- 예시 모드에서 답 고르기: 주소 뒤에 번호를 적는다. 예: `http://localhost:5173/?mock=02`, 실패는 `?mock=error3`
+- 백엔드 없이 보기: `VITE_FAKE_API=true`면 `src/fake`의 답이 나온다. 이때는 `?fake=02`, `?fake=실패3`
+- 배포할 때: 빌드 설정의 `VITE_API_BASE`에 백엔드 주소를 적는다. 백엔드도 웹 주소를 CORS로 허락해야 한다.
 
 ## 공개하기 전에
 
+- [ ] 백엔드의 예시 모드를 끄고 실제 사진으로 확인한다.
 - [ ] `src/examples`의 답 3개를 실제 AI가 준 답으로 바꾼다. **지금은 손으로 쓴 답이라 공개하면 안 된다.**
 - [ ] 실제 휴대폰(아이폰, 안드로이드)에서 처음부터 끝까지 해 본다.
 - [ ] 아이폰의 HEIC 사진이 JPEG로 들어오는지 본다.
