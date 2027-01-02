@@ -23,6 +23,8 @@ export default function Missing({ onHome, result, photos, isExample, onMorePhoto
   const ask = question(result)!
   const places = result.need_more.length > 0 ? result.need_more : DEFAULT_PLACES
   const install = result.install_fee.amount
+  // 기본 배송비 문구를 그대로 되풀이한 말(예: 0원 (조건부배송))은 제주 추가금이 0원인 것처럼 보여서 뺀다.
+  const notes = result.notes.filter((note) => !result.base_fee.quote?.includes(note))
 
   return (
     <main className="flex min-h-dvh flex-col px-(--gutter) pt-6 pb-6 lg:pt-14">
@@ -37,7 +39,7 @@ export default function Missing({ onHome, result, photos, isExample, onMorePhoto
           {install !== null && (
             <p className="mt-3 font-semibold">시공비 {won(install)}이 적혀 있어요. 제주 추가금과 다른 돈이에요.</p>
           )}
-          {result.notes.map((note) => <p key={note} className="mt-3">{note}</p>)}
+          {notes.map((note) => <p key={note} className="mt-3">{note}</p>)}
         </div>
 
         <div className="mt-6 flex flex-1 flex-col lg:mt-0">
