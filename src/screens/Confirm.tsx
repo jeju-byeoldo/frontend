@@ -48,7 +48,7 @@ export default function Confirm({ onHome, itemName, photos, answer, isExample, o
 
   return (
     <main className="flex min-h-dvh flex-col px-(--gutter) pt-6 pb-6 lg:pt-14">
-      <Header onHome={onHome} mobileTitle={itemName}>{isExample ? '예시' : `올린 사진 ${photos.length}장`}</Header>
+      <Header onHome={onHome} mobileTitle={jejuCheck ? undefined : itemName}>{isExample ? '예시' : `올린 사진 ${photos.length}장`}</Header>
 
       <div className="mt-5 flex flex-1 flex-col lg:mt-10 lg:grid lg:flex-none lg:grid-cols-[560fr_608fr] lg:gap-20 max-xl:lg:gap-10">
         <PhotoPanel photos={photos} no={photoNo} />
@@ -56,15 +56,15 @@ export default function Confirm({ onHome, itemName, photos, answer, isExample, o
         <div className="flex flex-1 flex-col">
           <div className={`rounded-[4px] border-[1.5px] px-[18px] pt-5 pb-[18px] lg:px-[30px] lg:py-6 ${jejuCheck ? 'border-leaf' : 'border-coral bg-coral'}`}>
             <h1 tabIndex={-1} className="title">
-              <span className="block text-[24px] leading-[1.35]">{title}</span>
-              <span className={`mt-[10px] block leading-[1.2] ${big.length > 8 ? 'text-[40px] lg:text-[56px]' : 'text-[56px] lg:text-[clamp(60px,5.8vw,84px)]'}`}>
+              <span className="block text-title-4">{title}</span>
+              <span className={`mt-[10px] block ${big.length > 8 ? 'text-title-2' : 'text-amount'}`}>
                 {big}
               </span>
               {jeju.calculated && !jejuCheck && (
-                <span className="mt-2 block text-[24px] leading-[1.35]">으로 계산했어요. 맞나요?</span>
+                <span className="mt-2 block text-title-4">으로 계산했어요. 맞나요?</span>
               )}
             </h1>
-            {jeju.calculated && jeju.formula && <p className="mt-2 text-[18px] font-semibold">{jeju.formula}</p>}
+            {jeju.calculated && jeju.formula && <p className="mt-2 font-semibold">{jeju.formula}</p>}
           </div>
 
           <div className="mt-[22px] flex items-center gap-4">
@@ -73,11 +73,11 @@ export default function Confirm({ onHome, itemName, photos, answer, isExample, o
             </button>
             {jeju.quote ? (
               <div>
-                <p className="text-[15px] lg:text-[17px]">{jeju.image_no ? `${jeju.image_no}번 사진에 적힌 말` : '사진에 적힌 말'}</p>
-                <p className="text-[19px] leading-[1.45] font-semibold lg:text-[21px]">{jeju.quote}</p>
+                <p className="text-note">{jeju.image_no ? `${jeju.image_no}번 사진에 적힌 말` : '사진에 적힌 말'}</p>
+                <p className="font-semibold">{jeju.quote}</p>
               </div>
             ) : (
-              <p className="font-semibold lg:text-[18px]">근거 문구를 찾지 못했어요. 가게 화면에서 이 금액을 꼭 봐 주세요.</p>
+              <p className="font-semibold">근거 문구를 찾지 못했어요. 가게 화면에서 이 금액을 꼭 봐 주세요.</p>
             )}
           </div>
           {jejuCheck?.code === 'AMOUNT_NOT_IN_QUOTE' && (
@@ -98,7 +98,7 @@ export default function Confirm({ onHome, itemName, photos, answer, isExample, o
           </div>
 
           <div className="mt-auto pt-6">
-            <p className="text-[15px] lg:text-[16px]">
+            <p className="text-note">
               AI가 틀릴 수 있으니 직접 확인해 주세요.
               {isExample && <><br />다시 그린 예시예요. AI의 답은 미리 저장한 것이에요.</>}
             </p>

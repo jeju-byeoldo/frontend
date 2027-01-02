@@ -30,10 +30,10 @@ export default function Missing({ onHome, result, photos, isExample, onMorePhoto
 
       <div className="mt-8 flex flex-1 flex-col lg:mt-[120px] lg:grid lg:flex-none lg:grid-cols-[560fr_608fr] lg:gap-20 max-xl:lg:gap-10">
         <div>
-          <h1 tabIndex={-1} className="title text-[34px] leading-[1.25] lg:text-[clamp(44px,4.1vw,60px)]">
+          <h1 tabIndex={-1} className="title text-title-2">
             화면에 제주 추가금이<br />안 적혀 있어요
           </h1>
-          <p className="mt-4 lg:text-[18px]">추가금이 없다는 뜻은 아니에요. 주문하기 전에 더 확인해 주세요.</p>
+          <p className="mt-4">추가금이 없다는 뜻은 아니에요. 주문하기 전에 더 확인해 주세요.</p>
           {install !== null && (
             <p className="mt-3 font-semibold">시공비 {won(install)}이 적혀 있어요. 제주 추가금과 다른 돈이에요.</p>
           )}
@@ -42,14 +42,14 @@ export default function Missing({ onHome, result, photos, isExample, onMorePhoto
 
         <div className="mt-6 flex flex-1 flex-col lg:mt-0">
           <h2 className="font-bold">여기를 더 봐 주세요</h2>
-          <ul className="mt-2 border-b border-leaf lg:text-[18px]">
+          <ul className="mt-2 border-b border-leaf">
             {places.map((place) => <li key={place} className="border-t border-leaf py-[11px]">{place}</li>)}
           </ul>
           <h2 className="mt-7 font-bold">판매자에게 물어보세요</h2>
-          <p className="mt-1 lg:text-[18px]">“{ask}”</p>
+          <p className="mt-1">“{ask}”</p>
 
           <div className="mt-auto pt-6">
-            {isExample && <p className="mb-[10px] text-[15px] lg:mb-5 lg:text-[16px]">{EXAMPLE_NOTE}</p>}
+            {isExample && <p className="mb-[10px] text-note lg:mb-5">{EXAMPLE_NOTE}</p>}
             <div className="flex flex-col gap-[10px] lg:flex-row-reverse lg:gap-3">
               {isExample
                 ? <Button onClick={onOtherExample}>다른 예시 보기</Button>

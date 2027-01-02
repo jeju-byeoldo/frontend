@@ -23,38 +23,36 @@ export default function Result({ onHome, itemName, confirmed, isExample, onEdit 
   const editedNote = (field: Field) => edited.includes(field) && <p>직접 고친 금액</p>
 
   const big = jeju.status === 'rate' ? jeju.rate_text! : won(isAmount ? leftover(jeju.amount!) : 0)
-  const bigSize = big.length > 8
-    ? 'text-[46px] lg:text-[clamp(52px,5.6vw,80px)]'
-    : 'text-[60px] lg:text-[clamp(68px,7.2vw,104px)]'
 
   return (
     <main className="flex min-h-dvh flex-col lg:grid lg:grid-cols-[calc(50vw-64px)_1fr]">
-      <div className="bg-leaf px-(--gutter) pt-6 pb-[26px] text-cream lg:pt-14 lg:pr-[60px]">
-        <Header onHome={onHome} mobileTitle={itemName}>
+      <div className="bg-leaf px-(--gutter) pt-6 pb-[26px] text-cream lg:pt-14 lg:pr-6 xl:pr-[60px]">
+        <Header onHome={onHome} on="green" mobileTitle={jeju.status === 'rate' ? undefined : itemName}>
           <span className="lg:hidden">주문 전 확인용</span>
         </Header>
         <div className="mt-7 lg:mt-[160px]">
-          <p className="hidden text-[20px] font-semibold lg:block">{itemName}</p>
+          <p className={`font-semibold ${jeju.status === 'rate' ? 'text-label lg:text-body' : 'hidden lg:block'}`}>{itemName}</p>
           <h1 tabIndex={-1} className="title">
-            <span className="block text-[24px] leading-[1.35] lg:mt-[10px] lg:text-[28px]">
+            <span className="block text-title-4 lg:mt-[10px]">
               {isAmount ? '지원금을 받으면 남는 부담' : '제주 추가금'}
             </span>
-            <span className={`mt-1 block leading-[1.2] text-coral lg:mt-[10px] ${bigSize}`}>{big}</span>
+            {/* 백만 원이 넘으면 숫자가 두 줄로 갈라지지 않게 한 단계 작게 쓴다. */}
+            <span className={`mt-1 block text-coral lg:mt-[10px] ${jeju.status !== 'rate' && big.length > 8 ? 'text-title-2' : 'text-amount'}`}>{big}</span>
           </h1>
           {isAmount && (
-            <p className="mt-[14px] flex items-center justify-between gap-3 lg:mt-7 lg:text-[20px]">
-              못 받으면 <span className="title text-[28px] lg:text-[40px]">{won(jeju.amount!)}</span>
+            <p className="mt-[14px] flex items-center justify-between gap-3 lg:mt-7">
+              못 받으면 <span className="title text-amount-sm">{won(jeju.amount!)}</span>
             </p>
           )}
           {jeju.status === 'rate' && (
-            <p className="mt-2 lg:text-[18px]">정확한 금액이 안 적혀 있어 원으로 바꾸지 않았어요.</p>
+            <p className="mt-2">정확한 금액이 안 적혀 있어 원으로 바꾸지 않았어요.</p>
           )}
           {!isAmount && edited.includes('jeju_extra') && <p className="mt-2">직접 고친 내용</p>}
         </div>
       </div>
 
       <div className="flex flex-1 flex-col px-(--gutter) pt-[10px] pb-6 lg:pt-14 lg:pl-20">
-        <p className="hidden text-right lg:block">주문 전 확인용</p>
+        <p className="hidden text-right text-note lg:block">주문 전 확인용</p>
 
         <div className="lg:mt-[76px] lg:border-b lg:border-leaf [&>*:first-child]:max-lg:border-t-0">
           {jeju.status !== 'rate' && (
@@ -79,7 +77,7 @@ export default function Result({ onHome, itemName, confirmed, isExample, onEdit 
           </Row>
         </div>
 
-        <div className="space-y-4 border-t border-leaf pt-[18px] lg:space-y-[22px] lg:border-t-0 lg:pt-[22px] lg:text-[18px]">
+        <div className="space-y-4 border-t border-leaf pt-[18px] lg:space-y-[22px] lg:border-t-0 lg:pt-[22px]">
           {jeju.status !== 'zero' && pay.status === 'separate' && (
             <p className="font-semibold">결제 화면에 안 나올 수 있어요. 가게 안내대로 따로 내야 합니다.</p>
           )}
@@ -100,7 +98,7 @@ export default function Result({ onHome, itemName, confirmed, isExample, onEdit 
         </div>
 
         <div className="mt-auto pt-6 lg:mt-0">
-          <p className="text-[15px] lg:text-[16px]">
+          <p className="text-note">
             모든 금액은 1개 기준이에요. {isExample && <><br className="lg:hidden" />{EXAMPLE_NOTE}</>}
           </p>
           <div className="mt-[10px] flex flex-col gap-[10px] lg:mt-[22px] lg:flex-row-reverse lg:gap-3">

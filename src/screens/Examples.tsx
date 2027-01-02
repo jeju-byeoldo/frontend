@@ -11,10 +11,10 @@ export default function Examples({ onHome, onPick }: Props) {
   return (
     <main className="min-h-dvh lg:grid lg:grid-cols-[calc(50vw-64px)_1fr]">
       <div className="px-(--gutter) pt-6 lg:bg-coral lg:pt-14 lg:pr-10">
-        <Header onHome={onHome}>
+        <Header onHome={onHome} on="coral">
           <span className="lg:hidden"><CloseButton onClick={onHome} /></span>
         </Header>
-        <h1 tabIndex={-1} className="title mt-12 text-[38px] leading-[1.25] lg:mt-[190px] lg:text-[clamp(48px,5vw,72px)]">
+        <h1 tabIndex={-1} className="title mt-12 text-title-2 lg:mt-[190px]">
           어떤 예시를<br />볼까요?
         </h1>
       </div>
@@ -30,15 +30,15 @@ export default function Examples({ onHome, onPick }: Props) {
                 className="group flex w-full items-center justify-between gap-4 py-4 text-left lg:py-7"
               >
                 <span>
-                  <span className="block text-[20px] font-bold lg:text-[24px]">{example.name}</span>
-                  <span className="block text-[16px] lg:text-[18px]">{example.summary}</span>
+                  <span className="block text-item font-bold">{example.name}</span>
+                  <span className="mt-1 block text-note lg:text-body">{example.summary}</span>
                 </span>
                 <span className="shrink-0 font-semibold underline underline-offset-4 group-hover:decoration-2">보기</span>
               </button>
             </li>
           ))}
         </ul>
-        <p className="mt-7 text-[15px] lg:text-[16px]">{EXAMPLE_NOTE}</p>
+        <p className="mt-7 text-note">{EXAMPLE_NOTE}</p>
       </div>
     </main>
   )

@@ -12,6 +12,29 @@
   --color-coral: #ff7f50;
   --font-sans: 'IBM Plex Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
   --font-title: 'Hahmlet', 'Batang', serif;
+
+  /* 글자 크기. text-body, text-title-2처럼 쓴다. 여기는 휴대폰, 컴퓨터 크기는 아래 :root에 있다. */
+  --text-amount: 3.5rem;
+  --text-amount--line-height: 1.2;
+  --text-amount-sm: 1.75rem;
+  --text-amount-sm--line-height: 1.25;
+  --text-title-1: 2.875rem;
+  --text-title-1--line-height: 1.2;
+  --text-title-2: 2.25rem;
+  --text-title-2--line-height: 1.25;
+  --text-title-3: 1.75rem;
+  --text-title-3--line-height: 1.25;
+  --text-title-4: 1.5rem;
+  --text-title-4--line-height: 1.35;
+  --text-item: 1.25rem;
+  --text-item--line-height: 1.35;
+  --text-body: 1.0625rem;
+  --text-body--line-height: 1.55;
+  --text-label: 1rem;
+  --text-label--line-height: 1.55;
+  --text-note: 0.9375rem;
+  --text-note--line-height: 1.55;
+
   --animate-slide: slide 1.8s ease-in-out infinite alternate;
 
   @keyframes slide {
@@ -26,7 +49,19 @@
     --gutter: max(24px, calc(50vw - 240px));
   }
   @media (width >= 64rem) {
-    :root { --gutter: max(4vw, calc(50vw - 624px)); }
+    :root {
+      --gutter: max(4vw, calc(50vw - 624px));
+      /* 글자 크기(컴퓨터). 큰 글자는 좁은 창에서 넘치지 않게 창 폭에 맞춰 줄인다. */
+      --text-amount: min(6rem, 6.67vw);
+      --text-amount-sm: 2.5rem;
+      --text-title-1: min(5.75rem, 6.39vw);
+      --text-title-2: min(4rem, 4.45vw);
+      --text-title-3: 2.25rem;
+      --text-title-4: 1.75rem;
+      --text-item: 1.625rem;
+      --text-body: 1.1875rem;
+      --text-note: 1rem;
+    }
   }
   html {
     background: var(--color-cream);
@@ -35,7 +70,7 @@
     -webkit-text-size-adjust: 100%;
   }
   body {
-    font-size: 17px;
+    font-size: var(--text-body);
     line-height: 1.55;
     letter-spacing: -0.005em;
     word-break: keep-all;

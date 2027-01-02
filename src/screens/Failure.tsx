@@ -41,10 +41,10 @@ export default function Failure({ onHome, failure, photos, onPhotos, onRetry, on
       <Header onHome={onHome}><CloseButton onClick={onPhotos} /></Header>
       <div className="flex flex-1 flex-col lg:mt-[76px] lg:flex-none lg:flex-row lg:justify-between lg:gap-16">
         <div className="flex flex-1 flex-col lg:mt-[84px] lg:max-w-[640px] lg:flex-initial">
-          <h1 tabIndex={-1} className="title mt-[92px] text-[38px] leading-[1.28] lg:mt-0 lg:text-[clamp(48px,5vw,72px)]">
+          <h1 tabIndex={-1} className="title mt-[92px] text-title-2 lg:mt-0">
             {line1}<br />{line2}
           </h1>
-          <p className="mt-4 lg:mt-6 lg:text-[20px]">{message}</p>
+          <p className="mt-4 lg:mt-6">{message}</p>
           <div className="mt-auto flex flex-col gap-[10px] pt-6 lg:mt-0 lg:flex-row-reverse lg:gap-3">
             {main}
             {code === 'LIMIT'

@@ -36,7 +36,7 @@ export default function Edit({ onHome, onClose, photos, start, startWithAmount, 
           className="flex flex-col gap-[14px] lg:gap-[18px]"
           onSubmit={(e) => { e.preventDefault(); if (canSubmit(form)) onDone(form) }}
         >
-          <h1 tabIndex={-1} className="title text-[28px] leading-[1.25] lg:text-[36px]">가게 화면대로 고쳐 주세요</h1>
+          <h1 tabIndex={-1} className="title text-title-3">가게 화면대로 고쳐 주세요</h1>
 
           <Choices
             legend="제주 추가금"
@@ -75,7 +75,7 @@ export default function Edit({ onHome, onClose, photos, start, startWithAmount, 
               options={[['auto', '함께 결제'], ['separate', '따로 결제'], ['not_written', '안 적힘']]}
               onPick={(payStatus) => set({ payStatus })}
             />
-            {form.payStatus === 'depends' && <p className="mt-2 text-[16px]">가게 안내: {start.pay_method.detail ?? '경우마다 다름'}</p>}
+            {form.payStatus === 'depends' && <p className="mt-2 text-label">가게 안내: {start.pay_method.detail ?? '경우마다 다름'}</p>}
           </div>
 
           <WonInput
@@ -92,7 +92,7 @@ export default function Edit({ onHome, onClose, photos, start, startWithAmount, 
 
 function Box({ children }: { children: ReactNode }) {
   return (
-    <div className="flex h-[58px] items-center gap-2 rounded-[4px] border-[1.5px] border-leaf bg-white px-4 text-[18px] focus-within:outline-3 focus-within:outline-offset-3 focus-within:outline-coral">
+    <div className="flex h-[58px] items-center gap-2 rounded-[4px] border-[1.5px] border-leaf bg-white px-4 text-body focus-within:outline-3 focus-within:outline-offset-3 focus-within:outline-coral">
       {children}
     </div>
   )
@@ -110,7 +110,7 @@ interface WonInputProps {
 function WonInput({ label, hideLabel, unit = '원', placeholder, value, onChange }: WonInputProps) {
   return (
     <label className="block">
-      <span className={hideLabel ? 'sr-only' : 'mb-[6px] block text-[16px] font-semibold'}>{label}</span>
+      <span className={hideLabel ? 'sr-only' : 'mb-[6px] block text-label font-semibold'}>{label}</span>
       <Box>
         <input
           inputMode="numeric"
@@ -136,7 +136,7 @@ interface ChoicesProps<T extends string> {
 function Choices<T extends string>({ legend, value, options, onPick }: ChoicesProps<T>) {
   return (
     <fieldset>
-      <legend className="mb-[6px] text-[16px] font-semibold">{legend}</legend>
+      <legend className="mb-[6px] text-label font-semibold">{legend}</legend>
       <div className="flex gap-2">
         {options.map(([key, text]) => (
           <button
@@ -144,7 +144,7 @@ function Choices<T extends string>({ legend, value, options, onPick }: ChoicesPr
             type="button"
             aria-pressed={value === key}
             onClick={() => onPick(key)}
-            className={`h-[54px] flex-1 rounded-[4px] border-[1.5px] border-leaf px-1 text-[16px] font-semibold ${value === key ? 'bg-leaf text-cream' : 'hover:bg-leaf/10'}`}
+            className={`h-[54px] flex-1 rounded-[4px] border-[1.5px] border-leaf px-1 text-label font-semibold ${value === key ? 'bg-leaf text-cream' : 'hover:bg-leaf/10'}`}
           >
             {text}
           </button>
