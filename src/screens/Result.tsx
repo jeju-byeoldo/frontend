@@ -2,7 +2,7 @@ import Button from '../components/Button'
 import CopyButton from '../components/CopyButton'
 import Header from '../components/Header'
 import Row from '../components/Row'
-import { EXAMPLE_NOTE, SUBSIDY, SUBSIDY_NOTE } from '../config'
+import { EXAMPLE_NOTE, SUBSIDY, SUBSIDY_FLAT_NOTE, SUBSIDY_NOTE } from '../config'
 import { baseFeeText, leftover, payMethodText, question } from '../lib/calc'
 import { won } from '../lib/format'
 import type { Confirmed, Field } from '../types'
@@ -63,7 +63,12 @@ export default function Result({ onHome, itemName, confirmed, isExample, onEdit 
               {(jeju.calculated || jeju.status === 'zero') && jeju.quote && <p>“{jeju.quote}”</p>}
             </Row>
           )}
-          {isAmount && <Row label="추가배송비 지원금" value={`−${won(SUBSIDY)}`}>{SUBSIDY_NOTE}</Row>}
+          {isAmount && (
+            <Row label="추가배송비 지원금" value={`−${won(SUBSIDY)}`}>
+              <p>{SUBSIDY_NOTE}</p>
+              {jeju.amount! < SUBSIDY && <p>{SUBSIDY_FLAT_NOTE}</p>}
+            </Row>
+          )}
           <Row label="기본 배송비" value={baseFeeText(base, result.item_price)}>{editedNote('base_fee')}</Row>
           {install.amount !== null && (
             <Row label="시공비" value={won(install.amount)}>
