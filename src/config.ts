@@ -8,6 +8,8 @@ export const RESULT_NAME = '결과'
 /** 추가배송비 지원금(원). 2026년 기준이며 다른 곳에 숫자를 또 적지 않는다. */
 export const SUBSIDY = 3000
 export const SUBSIDY_NOTE = '2026년 기준, 지원 대상 택배, 예산이 남았을 때'
+/** 추가금이 지원금보다 적을 때만 보인다. 근거: https://www.jeju.go.kr/delivery/faq2.htm (2027-01-02에 확인) */
+export const SUBSIDY_FLAT_NOTE = `추가금과 상관없이 송장 한 건에 ${SUBSIDY.toLocaleString('ko-KR')}원 정액이에요`
 
 export const EXAMPLE_NOTE = '다시 그린 예시이고, AI의 답은 미리 저장한 것이에요.'
 
