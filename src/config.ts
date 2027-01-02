@@ -11,6 +11,13 @@ export const SUBSIDY_NOTE = '2026년 기준, 지원 대상 택배, 예산이 남
 
 export const EXAMPLE_NOTE = '다시 그린 예시이고, AI의 답은 미리 저장한 것이에요.'
 
+/**
+ * 올리기 화면의 사진 안내. 사진을 읽는 AI를 바꾸면 그 회사의 약관에 맞춰 여기도 꼭 바꾼다.
+ * 지금은 Gemini API 무료 사용 기준(2026-03-23 시행 약관을 2027-01-02에 확인).
+ */
+export const PRIVACY_NOTE =
+  '올린 화면은 우리 서버에 저장하지 않습니다. 읽는 일은 Google의 Gemini가 하며, Google은 보낸 내용을 서비스와 AI를 개선하는 데 쓸 수 있고 사람이 읽을 수도 있습니다.'
+
 /** 백엔드 주소. 비어 있으면 웹과 같은 주소의 /api/read를 부른다. */
 export const API_BASE: string = import.meta.env.VITE_API_BASE ?? ''
 /** 개발할 때만 true. 배포용 빌드에서는 늘 꺼진다. */
