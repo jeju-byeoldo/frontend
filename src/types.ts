@@ -72,6 +72,12 @@ export interface FailAnswer {
 
 export type Answer = OkAnswer | FailAnswer
 
+/** isPractice가 true면 사진을 읽지 않고 준비해 둔 답을 준 것이다. 화면에 꼭 알린다. */
+export interface Reply {
+  answer: Answer
+  isPractice: boolean
+}
+
 /** 사람이 확인하거나 고친 값. edited에는 사람이 바꾼 칸이 들어간다. */
 export interface Confirmed {
   result: ReadResult

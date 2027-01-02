@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { RESULT_NAME, SERVICE_NAME, USE_FAKE_API } from './config'
+import { RESULT_NAME, SERVICE_NAME } from './config'
 import type { Example } from './examples'
 import { readPhotos } from './lib/api'
 import { applyForm, type EditForm } from './lib/calc'
@@ -38,6 +38,8 @@ export default function App() {
   const [photos, setPhotos] = useState<Photo[]>([])
   const [current, setCurrent] = useState<Case | null>(null)
   const [failure, setFailure] = useState<FailAnswer | null>(null)
+  /** 마지막 답이 사진을 읽지 않은 연습용 답인지 */
+  const [isPractice, setIsPractice] = useState(false)
   const request = useRef<AbortController | null>(null)
 
   /** 화면을 옮긴다. 휴대폰의 뒤로 가기가 앞 화면으로 가도록 기록도 남긴다. */
@@ -97,8 +99,10 @@ export default function App() {
     request.current = controller
     go('reading', replace)
     const blobs = photos.flatMap((p) => (p.kind === 'file' ? [p.blob] : []))
-    const answer = await readPhotos(itemName, blobs, controller.signal)
-    if (!answer || controller.signal.aborted) return
+    const reply = await readPhotos(itemName, blobs, controller.signal)
+    if (!reply || controller.signal.aborted) return
+    const { answer } = reply
+    setIsPractice(reply.isPractice)
     if (answer.ok) {
       showAnswer({ itemName: itemName.trim(), photos, isExample: false, answer }, true)
     } else {
@@ -137,8 +141,15 @@ export default function App() {
     pay_method: { ...values.pay_method, detail: current!.answer.result.pay_method.detail },
   }
 
+  const practiceShown = isPractice && (shown === 'failure' || (!current?.isExample && ['confirm', 'edit', 'result', 'missing'].includes(shown)))
+
   return (
     <>
+      {practiceShown && (
+        <p role="status" className="sticky top-0 z-10 border-b border-cream bg-leaf px-3 py-1 text-center text-note font-semibold text-cream">
+          연습용 답이에요. 올린 사진을 읽지 않았어요.
+        </p>
+      )}
       {shown === 'home' && <Home onHome={goHome} onUpload={() => go('upload')} onExamples={() => go('examples')} />}
       {shown === 'examples' && <Examples onHome={goHome} onPick={pickExample} />}
       {shown === 'upload' && (
@@ -180,11 +191,6 @@ export default function App() {
           onHome={goHome} failure={failure} photos={photos}
           onPhotos={() => go('upload', true)} onRetry={() => read(true)} onExamples={() => go('examples')}
         />
-      )}
-      {USE_FAKE_API && !current?.isExample && ['reading', 'confirm', 'result', 'missing'].includes(shown) && (
-        <p className="fixed top-0 left-1/2 z-10 -translate-x-1/2 bg-leaf px-3 text-[13px] whitespace-nowrap text-cream">
-          개발용 가짜 답이에요. 올린 사진을 읽지 않았어요.
-        </p>
       )}
     </>
   )
