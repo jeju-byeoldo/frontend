@@ -1,7 +1,7 @@
 // 예시 3개. 서버를 부르지 않고 여기 저장한 답을 쓴다.
 //
-// 아직 공개하면 안 된다: 지금 답은 화면을 만들려고 손으로 쓴 것이다.
-// 공개하기 전에 아래 화면을 실제 AI에 넣어 받은 답으로 JSON 3개를 바꾼다.
+// 답은 2027-01-02에 아래 화면을 그림으로 그려 백엔드(Gemini)에 보내 받은 그대로다. 손으로 고치지 않는다.
+// 화면의 글을 바꾸면 답도 다시 받는다.
 import type { OkAnswer, Photo } from '../types'
 import bed from './bed.json'
 import chair from './chair.json'
